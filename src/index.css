@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* ── Preserved color tokens from original Stitch export ── */
+  --aerospace-orange: #FF4500;
+  --surface: #121212;
+  --border: #2A2A2A;
+  --on-surface-variant: #8e9192;
+  --primary: #ffffff;
+  --background: #0A0A0A;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--primary);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Tailwind-like utility mappings for the custom tokens ── */
+.bg-surface { background-color: var(--surface); }
+.bg-background { background-color: var(--background); }
+.bg-background\/50 { background-color: rgba(10, 10, 10, 0.5); }
+.bg-background\/30 { background-color: rgba(10, 10, 10, 0.3); }
+.bg-aerospace-orange { background-color: var(--aerospace-orange); }
+.bg-aerospace-orange\/10 { background-color: rgba(255, 69, 0, 0.1); }
+.bg-black\/60 { background-color: rgba(0, 0, 0, 0.6); }
+.bg-black\/50 { background-color: rgba(0, 0, 0, 0.5); }
+.bg-background\/90 { background-color: rgba(10, 10, 10, 0.9); }
+
+/* Search input placeholder */
+.placeholder-on-surface-variant::placeholder { color: var(--on-surface-variant); }
+
+/* Notification unread tint */
+.bg-aerospace-orange\/\[0\.03\] { background-color: rgba(255, 69, 0, 0.03); }
+
+/* Profile danger hover */
+.hover\:bg-red-400\/10:hover { background-color: rgba(248, 113, 113, 0.1); }
+
+.text-primary { color: var(--primary); }
+.text-on-surface-variant { color: var(--on-surface-variant); }
+.text-aerospace-orange { color: var(--aerospace-orange); }
+
+.border-border { border-color: var(--border); }
+.border-aerospace-orange\/20 { border-color: rgba(255, 69, 0, 0.2); }
+.border-aerospace-orange\/50 { border-color: rgba(255, 69, 0, 0.5); }
+
+.bg-border { background-color: var(--border); }
+
+/* ── Scrollbar styling for the modal ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--on-surface-variant);
+}
